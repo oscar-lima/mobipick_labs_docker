@@ -1,0 +1,6 @@
+# rosdep keys that packages of the published mobipick repository name but rosdep does not know (yet), so the image's
+# dependency install does not stop on them. Remove an entry once the repository itself names a resolvable key.
+#
+# mobipick_servo names "rospkg"; the noetic key is python3-rospkg.
+rospkg:
+  ubuntu: [python3-rospkg]

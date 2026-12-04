@@ -615,6 +615,11 @@ RUN apt-get update -qq \
         ros-noetic-image-transport-plugins \
     && rm -rf /var/lib/apt/lists/*
 
+# rosdep keys the published mobipick repository names but rosdep does not resolve (see the yaml file)
+COPY rosdep_image_keys.yaml /etc/ros/rosdep/rosdep_image_keys.yaml
+RUN mkdir -p /etc/ros/rosdep/sources.list.d \
+  && echo 'yaml file:///etc/ros/rosdep/rosdep_image_keys.yaml' > /etc/ros/rosdep/sources.list.d/05-image-keys.list
+
 RUN cd ${CATKIN_WS_SRC} \
   && git clone https://github.com/DFKI-NI/mobipick.git\
   && . ${CATKIN_WS}/devel/setup.sh \
