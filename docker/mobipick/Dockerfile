@@ -594,6 +594,7 @@ RUN apt-get update -qq \
         ros-noetic-industrial-robot-status-controller \
         ros-noetic-twist-controller \
         ros-noetic-pcl-ros \
+        ros-noetic-laser-filters \
         ros-noetic-mir-actions \
         ros-noetic-mir-description \
         ros-noetic-mir-driver \
