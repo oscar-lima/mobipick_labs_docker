@@ -620,7 +620,10 @@ COPY rosdep_image_keys.yaml /etc/ros/rosdep/rosdep_image_keys.yaml
 RUN mkdir -p /etc/ros/rosdep/sources.list.d \
   && echo 'yaml file:///etc/ros/rosdep/rosdep_image_keys.yaml' > /etc/ros/rosdep/sources.list.d/05-image-keys.list
 
+# mobipick_gazebo runs the gazebo_parking_brake plugin, which mobipick's dependencies.rosinstall does not list: clone it
+# next to mobipick so rosdep finds it in the workspace and build.sh builds it
 RUN cd ${CATKIN_WS_SRC} \
+  && git clone -b main https://github.com/oscar-lima/gazebo_parking_brake.git \
   && git clone https://github.com/DFKI-NI/mobipick.git\
   && . ${CATKIN_WS}/devel/setup.sh \
   && ./mobipick/install-deps.sh \
