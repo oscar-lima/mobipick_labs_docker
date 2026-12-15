@@ -49,15 +49,19 @@ source $HOME/scripts/permanent.sh
 
 copy all files from ~/scripts/others/personal_config_example/ to ~/scripts/personal_config/ within the container
 
-## use custom branches on certain repos
+## update mir_robot to its upstream noetic branch
 
-Use https://github.com/oscar-lima/mir_robot/tree/path-follower-critic instead of https://github.com/DFKI-NI/mir_robot
+The path follower critic is merged into https://github.com/DFKI-NI/mir_robot (noetic branch),
+so keep the cloned upstream repository, bring it to the tip of its noetic branch (fast-forward
+only, fail otherwise), print the commit it ends on, and rebuild the workspace.
 this involves:
 
 ```bash
 cd /root/catkin_ws/src/mir_robot
-git remote add oscar https://github.com/oscar-lima/mir_robot.git
-git fetch oscar path-follower-critic
-git checkout path-follower-critic
+git fetch origin noetic
+git checkout noetic
+git merge --ff-only FETCH_HEAD
+git log -1 --format='mir_robot %H %ci'
+cd /root/catkin_ws
 catkin build
 ```

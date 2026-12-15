@@ -22,7 +22,8 @@ ozkrelo/focal-snapshot:20250530
           ozkrelo/x_mobipick_labs:noetic-v1.2 (install precommit, ipython, vim, nano, tree, etc.
                                               clone and activates scripts folder from:
                                                       https://github.com/oscar-lima/mobipick_labs_scripts
-                                              improved navigation via path-follower-critic)
+                                              improved navigation via path follower critic,
+                                              from upstream mir_robot noetic since 2.0 rebuild)
 
             # x Mobipick labs + user baked into image,
             # from here on is no longer possible to pull from docker hub

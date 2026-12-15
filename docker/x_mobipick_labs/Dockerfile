@@ -29,11 +29,13 @@ RUN set -eux; \
     cp -a "$HOME/scripts/others/personal_config_example/." \
       "$HOME/scripts/personal_config/"
 
-# Switch a workspace dependency to a specific upstream branch and rebuild the catkin workspace
+# Bring the workspace's mir_robot up to date with its upstream noetic branch, which now
+# holds the path follower critic, and rebuild the catkin workspace
 RUN set -eux; \
     cd /root/catkin_ws/src/mir_robot; \
-    git remote add oscar https://github.com/oscar-lima/mir_robot.git || true; \
-    git fetch oscar path-follower-critic; \
-    git checkout path-follower-critic; \
+    git fetch origin noetic; \
+    git checkout noetic; \
+    git merge --ff-only FETCH_HEAD; \
+    git log -1 --format='mir_robot %H %ci'; \
     cd /root/catkin_ws; \
     catkin build
