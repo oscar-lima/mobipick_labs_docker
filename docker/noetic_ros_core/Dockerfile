@@ -71,18 +71,19 @@ RUN set -eux; \
         /usr/local/lib/libwayland-client.so.0
 
 
-# setup keys
+# setup keys: the ROS archive key of packages.ros.org (snapshots.ros.org/noetic/final, used
+# before, answers 403 Forbidden, seen 2026-12-21; packages.ros.org still serves Noetic)
 RUN set -eux; \
-       key='4B63CF8FDE49746E98FA01DDAD19BAB3CBF125EA'; \
+       key='C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654'; \
        export GNUPGHOME="$(mktemp -d)"; \
        gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; \
        mkdir -p /usr/share/keyrings; \
-       gpg --batch --export "$key" > /usr/share/keyrings/ros1-snapshots-archive-keyring.gpg; \
+       gpg --batch --export "$key" > /usr/share/keyrings/ros-archive-keyring.gpg; \
        gpgconf --kill all; \
        rm -rf "$GNUPGHOME"
 
 # setup sources.list
-RUN echo "deb [ signed-by=/usr/share/keyrings/ros1-snapshots-archive-keyring.gpg ] http://snapshots.ros.org/noetic/final/ubuntu focal main" > /etc/apt/sources.list.d/ros1-snapshots.list
+RUN echo "deb [ signed-by=/usr/share/keyrings/ros-archive-keyring.gpg ] http://packages.ros.org/ros/ubuntu focal main" > /etc/apt/sources.list.d/ros1.list
 
 # setup environment
 ENV LANG=C.UTF-8

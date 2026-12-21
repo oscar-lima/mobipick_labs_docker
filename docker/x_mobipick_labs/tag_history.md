@@ -21,3 +21,9 @@ v2.0
 - mir_robot: the path follower critic is merged upstream (DFKI-NI/mir_robot pull request 146,
   noetic branch), and the oscar-lima branch is gone; the image now brings the cloned upstream
   mir_robot to the tip of its noetic branch instead of switching remotes
+
+v2.0 rebuilt 2026-12-21 (same tag)
+
+- the ROS apt source is packages.ros.org (official ROS key) instead of snapshots.ros.org/noetic/final,
+  which answers 403 Forbidden (seen 2026-12-21); apt-get update and rosdep work again in the container
+- the October image stays on Docker Hub as noetic-v2.0-hub-2026-10-03
